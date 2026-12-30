@@ -6,3 +6,6 @@ next-env.d.ts
 
 # Written by next dev / next build for coding agents
 /AGENTS.md
+
+# Vercel CLI
+/.vercel
