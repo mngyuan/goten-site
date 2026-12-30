@@ -1,17 +1,22 @@
 import type {Metadata} from 'next';
 import ContentPage from '@/components/ContentPage';
-import {siteConfig, supportMailto} from '@/site.config';
+import {openGraphFor, siteConfig, supportMailto} from '@/site.config';
 
 export const metadata: Metadata = {
   title: 'Support',
   description: 'Get help with Goten, the Japanese diary app.',
   alternates: {canonical: '/support'},
+  openGraph: openGraphFor(
+    '/support',
+    'Support · Goten',
+    'Get help with Goten, the Japanese diary app.',
+  ),
 };
 
 const faqs = [
   {
     q: 'Does my diary leave my phone?',
-    a: 'No. Your diary entries are kept in the app’s storage on your phone and are not sent to us or anyone else. The AI you can ask about your Japanese runs on your phone too. If your phone backs up to iCloud or Google, the backup includes the app’s data.',
+    a: 'No. Your diary entries are kept in the app’s storage on your phone and are not sent to us or anyone else. The AI you can ask about your Japanese runs on your phone too. If your iPhone backs up to iCloud, the backup includes the app’s data. On Android, Google’s backup usually doesn’t include it at the moment.',
   },
   {
     q: 'Why does the first launch download a large file?',

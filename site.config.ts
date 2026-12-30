@@ -19,3 +19,18 @@ export const siteConfig = {
 } as const;
 
 export const supportMailto = `mailto:${siteConfig.supportEmail}?subject=Goten%20support`;
+
+// Open Graph tags for one page. Next replaces, rather than merges, a parent's
+// openGraph, so each page passes the whole set.
+export const openGraphFor = (
+  path: string,
+  title: string,
+  description: string,
+) => ({
+  type: 'website' as const,
+  siteName: siteConfig.name,
+  url: path,
+  title,
+  description,
+  images: [{url: '/goten-icon.png', width: 1024, height: 1024}],
+});

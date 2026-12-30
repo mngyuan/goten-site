@@ -1,12 +1,21 @@
 {
   "$schema": "../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": false,
   "files": {
     "includes": ["**", "!.next", "!out", "!node_modules", "!next-env.d.ts"]
   },
-  "formatter": {"indentStyle": "space"},
-  "javascript": {
-    "formatter": {"quoteStyle": "single", "bracketSpacing": false}
+  "formatter": {
+    "indentStyle": "space"
   },
-  "json": {"formatter": {"bracketSpacing": false}},
-  "css": {"parser": {"tailwindDirectives": true}}
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "bracketSpacing": false
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }

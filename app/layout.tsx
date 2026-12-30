@@ -1,5 +1,5 @@
 import type {Metadata, Viewport} from 'next';
-import {siteConfig} from '@/site.config';
+import {openGraphFor, siteConfig} from '@/site.config';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -9,13 +9,11 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  openGraph: {
-    type: 'website',
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} (${siteConfig.nameJa})`,
-    description: siteConfig.description,
-    images: [{url: '/goten-icon.png', width: 1024, height: 1024}],
-  },
+  openGraph: openGraphFor(
+    '/',
+    `${siteConfig.name} (${siteConfig.nameJa})`,
+    siteConfig.description,
+  ),
   twitter: {card: 'summary'},
 };
 

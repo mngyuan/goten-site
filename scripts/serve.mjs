@@ -21,16 +21,19 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
-// [{pattern, headers}] from Cloudflare's _headers format: a path line, then
-// indented "Name: value" lines. A trailing * matches any rest of the path.
+// [{pattern, ops}] from Cloudflare's _headers format: a path line, then
+// indented "Name: value" lines, or "! Name" to drop what an earlier rule set
+// (value null). A trailing * matches any rest of the path.
 function parseHeaders() {
   const rules = [];
   for (const line of readFileSync(join(OUT, '_headers'), 'utf8').split('\n')) {
     if (!line.trim() || line.trim().startsWith('#')) continue;
-    if (!/^\s/.test(line)) rules.push({pattern: line.trim(), headers: {}});
-    else {
+    if (!/^\s/.test(line)) rules.push({pattern: line.trim(), ops: []});
+    else if (line.trim().startsWith('! ')) {
+      rules.at(-1).ops.push([line.trim().slice(2), null]);
+    } else {
       const [name, ...value] = line.trim().split(':');
-      rules.at(-1).headers[name] = value.join(':').trim();
+      rules.at(-1).ops.push([name, value.join(':').trim()]);
     }
   }
   return rules;
@@ -53,10 +56,14 @@ function resolve(path) {
 createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = resolve(path);
-  for (const {pattern, headers} of parseHeaders()) {
-    if (matches(pattern, path)) {
-      for (const [name, value] of Object.entries(headers))
-        res.setHeader(name, value);
+  // Applied in file order; a header set twice is joined with a comma, as
+  // Cloudflare does.
+  for (const {pattern, ops} of parseHeaders()) {
+    if (!matches(pattern, path)) continue;
+    for (const [name, value] of ops) {
+      const prior = res.getHeader(name);
+      if (value === null) res.removeHeader(name);
+      else res.setHeader(name, prior ? `${prior}, ${value}` : value);
     }
   }
   res.statusCode = file ? 200 : 404;

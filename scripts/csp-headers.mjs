@@ -1,14 +1,22 @@
 // Runs after `next build`. Next's static pages carry inline <script> tags (the
 // page data React hydrates from), which a strict Content-Security-Policy would
-// block. Rather than allow every inline script, this hashes the ones in each
-// built page and appends a per-page CSP allowing exactly those to
-// out/_headers, which Cloudflare Pages reads.
+// block. Rather than allow every inline script, this hashes each built page's
+// inline scripts and appends a CSP allowing exactly those to out/_headers,
+// which Cloudflare Pages reads.
+//
+// The 404 page is served at whatever path was missing, so its CSP goes on /*.
+// Each other page then detaches that header (`! Name`) and sets its own:
+// Cloudflare would otherwise join the two values with a comma, which browsers
+// read as two policies that must both pass. Rules apply in file order, so /*
+// comes first.
 
 import {createHash} from 'node:crypto';
 import {appendFileSync, readdirSync, readFileSync} from 'node:fs';
 import {join, relative} from 'node:path';
 
 const OUT = new URL('../out/', import.meta.url).pathname;
+// Cloudflare Pages ignores _headers lines longer than this.
+const MAX_LINE = 2000;
 
 function htmlFiles(dir) {
   return readdirSync(dir, {withFileTypes: true}).flatMap((entry) => {
@@ -27,9 +35,9 @@ function routeOf(file) {
   return path === '' ? '/' : path;
 }
 
-function cspFor(html) {
+function cspLine(file) {
   const hashes = new Set();
-  for (const [, attrs, body] of html.matchAll(
+  for (const [, attrs, body] of readFileSync(file, 'utf8').matchAll(
     /<script\b([^>]*)>([\s\S]*?)<\/script>/g,
   )) {
     if (/\bsrc=/.test(attrs) || body.length === 0) continue;
@@ -37,7 +45,7 @@ function cspFor(html) {
       `'sha256-${createHash('sha256').update(body).digest('base64')}'`,
     );
   }
-  return [
+  const csp = [
     "default-src 'self'",
     `script-src 'self' ${[...hashes].join(' ')}`.trim(),
     "style-src 'self'",
@@ -49,25 +57,31 @@ function cspFor(html) {
     "form-action 'none'",
     "frame-ancestors 'none'",
   ].join('; ');
+  const line = `  Content-Security-Policy: ${csp}`;
+  if (line.length > MAX_LINE) {
+    console.error(
+      `${relative(OUT, file)}: CSP line is ${line.length} characters; Cloudflare ignores _headers lines over ${MAX_LINE}.`,
+    );
+    process.exit(1);
+  }
+  return line;
 }
 
-const blocks = htmlFiles(OUT)
-  .map((file) => ({
-    route: routeOf(file),
-    csp: cspFor(readFileSync(file, 'utf8')),
-  }))
-  // 404.html is served at whatever path was missing, so no rule can name it;
-  // _not-found is Next's copy of the same page.
+const pages = htmlFiles(OUT)
+  .map((file) => ({route: routeOf(file), file}))
+  // _not-found is Next's second copy of the 404 page.
   .filter(({route}) => route !== '/404' && !route.startsWith('/_not-found'))
   .sort((a, b) => a.route.localeCompare(b.route));
 
+const rules = [
+  `/*\n${cspLine(join(OUT, '404.html'))}\n`,
+  ...pages.map(
+    ({route, file}) =>
+      `${route}\n  ! Content-Security-Policy\n${cspLine(file)}\n`,
+  ),
+];
 appendFileSync(
   join(OUT, '_headers'),
-  `\n# Added by scripts/csp-headers.mjs\n${blocks
-    .map(({route, csp}) => `${route}\n  Content-Security-Policy: ${csp}\n`)
-    .join('')}`,
+  `\n# Added by scripts/csp-headers.mjs\n${rules.join('\n')}`,
 );
-
-for (const {route, csp} of blocks) {
-  console.log(`CSP ${route}: ${csp.length} chars`);
-}
+console.log(`CSP for /* (404) and ${pages.map((p) => p.route).join(', ')}`);

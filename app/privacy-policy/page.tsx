@@ -1,11 +1,16 @@
 import type {Metadata} from 'next';
 import ContentPage from '@/components/ContentPage';
-import {siteConfig, supportMailto} from '@/site.config';
+import {openGraphFor, siteConfig, supportMailto} from '@/site.config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How the Goten app handles your information.',
   alternates: {canonical: '/privacy-policy'},
+  openGraph: openGraphFor(
+    '/privacy-policy',
+    'Privacy Policy · Goten',
+    'How the Goten app handles your information.',
+  ),
 };
 
 const LAST_UPDATED = 'December 29, 2026';
@@ -106,9 +111,11 @@ export default function PrivacyPolicyPage() {
         Deleting the app deletes them from the device.
       </P>
       <P>
-        If you back up your device with iCloud (iPhone) or Google (Android), the
-        backup includes Goten’s data. Those backups are kept by Apple or Google
-        under their own privacy policies, and we can’t access them.
+        If you back up your iPhone with iCloud, the backup includes Goten’s
+        data. Android’s Google backup may include it too, though at the moment
+        it usually doesn’t, so don’t rely on it to restore your diary. These
+        backups are kept by Apple or Google under their own privacy policies,
+        and we can’t access them.
       </P>
       <P>
         The nightly diary reminder, if you turn it on, is scheduled on your

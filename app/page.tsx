@@ -1,5 +1,8 @@
+import type {Metadata} from 'next';
 import Footer from '@/components/Footer';
 import StoreBadges from '@/components/StoreBadges';
+
+export const metadata: Metadata = {alternates: {canonical: '/'}};
 
 // Each block rises in after the one above it: .rise in globals.css, delayed by
 // --step.
