@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: 'How does grading work?',
-    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. Grading is part of Goten Pro and needs an account with your email address.',
+    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. Grading is part of Goten Pro, a subscription you can try free first, and needs an account with your email address.',
   },
 ];
 

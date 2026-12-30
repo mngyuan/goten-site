@@ -28,7 +28,8 @@ export default function Home() {
           </p>
         </div>
         <p className="rise [--step:3] text-sm text-muted">
-          <span aria-hidden="true">*</span>Grading is a paid Pro feature.
+          <span aria-hidden="true">*</span>Grading is free to try, then part of
+          Goten Pro.
         </p>
         <StoreBadges className="rise [--step:4]" />
       </main>

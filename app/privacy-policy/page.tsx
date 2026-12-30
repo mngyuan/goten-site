@@ -75,12 +75,7 @@ export default function PrivacyPolicyPage() {
         <strong>AI model download.</strong> The app currently downloads an AI
         model the first time you open it, from Hugging Face. Hugging Face
         receives the information any download sends, such as your IP address and
-        the files requested. Software Mansion, the maker of the library that
-        runs the model, receives an anonymous record of the download: the
-        model’s name, your country or region from your device’s language
-        settings, whether the device is iOS or Android, and the library’s
-        version. Like any request, it also carries your IP address. Neither
-        receives anything you write.
+        the files requested. It receives nothing you write.
       </P>
 
       <H2>Data Storage</H2>
@@ -100,16 +95,15 @@ export default function PrivacyPolicyPage() {
 
       <H2>Purchases</H2>
       <P>
-        Grading will be part of Goten Pro, a paid upgrade. Goten has no in-app
-        purchases yet. Before we add them, we will update this policy to explain
-        how purchases are processed.
+        Grading will be part of Goten Pro, a subscription that starts with a
+        free trial. Goten has no in-app purchases yet. Before we add them, we
+        will update this policy to explain how purchases are processed.
       </P>
 
       <H2>Ads and Analytics</H2>
       <P>
         Goten contains no advertisements and does not use analytics services to
-        track user behavior, apart from the anonymous model download record
-        described above.
+        track user behavior.
       </P>
 
       <H2>Information Sharing</H2>
@@ -126,9 +120,8 @@ export default function PrivacyPolicyPage() {
           Claude AI models grade them
         </li>
         <li>
-          With <A href="https://huggingface.co/privacy">Hugging Face</A> and{' '}
-          <A href="https://swmansion.com/privacy/policy/">Software Mansion</A>,
-          as described for the AI model download above
+          With <A href="https://huggingface.co/privacy">Hugging Face</A>, as
+          described for the AI model download above
         </li>
         <li>As required by law or in response to valid legal process</li>
         <li>To protect our rights, property, or safety</li>
