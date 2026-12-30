@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers. The build appends a
+# Content-Security-Policy for each page, with hashes of that page's inline
+# scripts (scripts/csp-headers.mjs), so it isn't set here.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin

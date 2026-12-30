@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f8f2;
+  --foreground: #1c2e1f;
+  --muted: #56695a;
+  --card: #ffffff;
+  --border: #dbe7d9;
+  --accent: #2e7a3b;
+  --brand: #8dc890;
+  --glow: rgb(141 200 144 / 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d160f;
+    --foreground: #e4eee4;
+    --muted: #9aad9c;
+    --card: #152018;
+    --border: #243327;
+    --accent: #9fd6a2;
+    --glow: rgb(141 200 144 / 0.3);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Home page: each block fades in and slides up a little, one after another. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--step, 0) * 180ms + 100ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+.logo {
+  border-radius: 22.37%;
+  box-shadow:
+    0 24px 60px -12px var(--glow),
+    0 8px 24px -8px rgb(0 0 0 / 0.18);
+}
