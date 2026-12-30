@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Does my diary leave my phone?',
-    a: 'No. Your diary entries are kept in the app’s storage on your phone and are not sent to us or anyone else. The AI you can ask about your Japanese runs on your phone too. If your iPhone backs up to iCloud, the backup includes the app’s data. On Android, Google’s backup usually doesn’t include it at the moment.',
+    a: 'Only when you submit it for grading. Your diary is stored on your phone. When you tap Submit for grading, that week’s entries are sent to us, and we read them only to grade them. Entries you don’t submit stay on your phone. If your iPhone backs up to iCloud, the backup includes the app’s data too.',
   },
   {
-    q: 'Why does the first launch download a large file?',
-    a: 'That is the AI model, Qwen 3, which runs on your phone rather than on a server. It is about 1.3 to 1.5 GB and comes from Hugging Face, once; after that it works offline. Use Wi-Fi for the first launch if you can.',
+    q: 'How does grading work?',
+    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. Grading is part of Goten Pro and needs an account, which only asks for your email address.',
   },
 ];
 

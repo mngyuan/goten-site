@@ -27,10 +27,10 @@ export default function Home() {
             <span aria-hidden="true">*</span>
           </p>
         </div>
-        <StoreBadges className="rise [--step:3]" />
-        <p className="rise [--step:4] text-sm text-muted">
+        <p className="rise [--step:3] text-sm text-muted">
           <span aria-hidden="true">*</span>Grading is a paid Pro feature.
         </p>
+        <StoreBadges className="rise [--step:4]" />
       </main>
       <Footer current="/" />
     </>

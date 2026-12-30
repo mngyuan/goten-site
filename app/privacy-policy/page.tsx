@@ -38,140 +38,128 @@ function A({href, children}: {href: string; children: React.ReactNode}) {
 }
 
 export default function PrivacyPolicyPage() {
-  const operator = siteConfig.operator || '[publisher name to come]';
   return (
     <ContentPage path="/privacy-policy">
       <h1 className="mb-2 text-3xl font-bold">Privacy Policy</h1>
       <p className="mb-8 text-sm text-muted">Last updated: {LAST_UPDATED}</p>
 
-      <P>
-        This policy explains how the Goten (五点) app for iOS and Android
-        handles your information. Goten is published by {operator}, an
-        individual developer (sole trader) in the United Kingdom, referred to
-        here as “we” or “us”.
-      </P>
-
       <H2>Information We Collect</H2>
       <P>
-        We don’t collect any personal information. Goten has no accounts: you
-        never sign up or give us your name or email address. The app does not:
+        Goten does not collect any personally identifiable information unless
+        you sign up for grading. The app does not:
       </P>
       <UL>
-        <li>
-          Send your diary entries, or anything you type, to us or anyone else
-        </li>
-        <li>Use your location, contacts, calendar, microphone or camera</li>
-        <li>Access your device’s advertising identifier</li>
+        <li>Track location data</li>
+        <li>Access device identifiers</li>
         <li>Enable communication between users</li>
+        <li>
+          Send your diary entries anywhere unless you submit them for grading
+        </li>
       </UL>
       <P>
-        <strong>The AI runs on your phone.</strong> When you ask Goten about
-        your Japanese, the answer comes from an AI model (Qwen 3) running on
-        your device. Your diary entries, your questions and the model’s replies
-        are processed on the device and are never sent anywhere.
-      </P>
-      <P>
-        <strong>Downloading the model.</strong> The first time you open the app,
-        it downloads the model files (about 1.3 to 1.5 GB) from{' '}
-        <A href="https://huggingface.co">Hugging Face</A>, where they are
-        published by Software Mansion, the makers of the library Goten uses to
-        run the model. Two third parties see this download:
+        <strong>Grading.</strong> Grading is optional. If you sign up for it, we
+        collect:
       </P>
       <UL>
+        <li>Your email address, to create your account and sign you in</li>
         <li>
-          <strong>Hugging Face</strong> receives the ordinary information any
-          download sends, such as your IP address, the time and the files
-          requested. See{' '}
-          <A href="https://huggingface.co/privacy">
-            Hugging Face’s privacy policy
-          </A>
-          .
-        </li>
-        <li>
-          <strong>Software Mansion</strong> receives an anonymous record of the
-          download: the model’s name, the country or region from your device’s
-          language settings, whether the device is iOS or Android, whether it is
-          a simulator, and the library’s version. Like any request, it also
-          carries your IP address. It contains nothing you write. See{' '}
-          <A href="https://swmansion.com/privacy/policy/">
-            Software Mansion’s privacy policy
-          </A>
-          .
+          The diary entries you submit for grading, and the corrections we send
+          back to you
         </li>
       </UL>
       <P>
-        The model is then kept on your device and isn’t downloaded again unless
-        an app update needs a new version of it.
+        Nothing is sent until you tap Submit for grading. Entries you don’t
+        submit stay on your device. We use submitted entries only to grade them.
+      </P>
+      <P>
+        <strong>AI model download.</strong> The app currently downloads an AI
+        model the first time you open it, from Hugging Face. Hugging Face
+        receives the information any download sends, such as your IP address and
+        the files requested. Software Mansion, the maker of the library that
+        runs the model, receives an anonymous record of the download: the
+        model’s name, your country or region from your device’s language
+        settings, whether the device is iOS or Android, and the library’s
+        version. Neither receives anything you write.
       </P>
 
       <H2>Data Storage</H2>
       <P>
-        Your diary entries and settings are stored in the app’s storage on your
-        device. We have no copy of them, so we can’t recover them for you.
-        Deleting the app deletes them from the device.
+        Goten stores your diary entries and settings locally on your device.
+        Unless you submit them for grading, they never leave your device and are
+        not transmitted to any servers. If you back up your iPhone with iCloud,
+        the backup includes Goten’s data and is kept by Apple.
       </P>
       <P>
-        If you back up your iPhone with iCloud, the backup includes Goten’s
-        data. Android’s Google backup may include it too, though at the moment
-        it usually doesn’t, so don’t rely on it to restore your diary. These
-        backups are kept by Apple or Google under their own privacy policies,
-        and we can’t access them.
-      </P>
-      <P>
-        The nightly diary reminder, if you turn it on, is scheduled on your
-        device. No notification server is involved.
+        Your account and the entries you submit are stored with Supabase, our
+        database provider. You can ask us to delete your account and everything
+        you have submitted at any time by emailing us at the address below.
       </P>
 
       <H2>Purchases</H2>
       <P>
-        The app has no in-app purchases at the moment. If we add them, we will
-        update this policy first to explain what information the purchase
-        provider receives.
+        Grading will be part of Goten Pro, a paid upgrade. Goten has no in-app
+        purchases yet. Before we add them, we will update this policy to explain
+        how purchases are processed.
       </P>
 
       <H2>Ads and Analytics</H2>
       <P>
-        Goten contains no advertisements and no analytics or crash-reporting
-        services. The only usage information that leaves your device is the
-        anonymous model download record described above.
+        Goten contains no advertisements and does not use analytics services to
+        track user behavior.
       </P>
 
       <H2>Information Sharing</H2>
       <P>
-        We don’t receive your information, so we have none to sell or share. The
-        only third parties the app contacts are Hugging Face and Software
-        Mansion, when it downloads the model, as described above. If we ever did
-        hold information about you, we would only disclose it:
+        We do not sell or transfer any user information to third parties,
+        except:
       </P>
       <UL>
+        <li>
+          With the services that run grading for us:{' '}
+          <A href="https://supabase.com/privacy">Supabase</A>, which stores your
+          account and submitted entries, and{' '}
+          <A href="https://www.anthropic.com/legal/privacy">Anthropic</A>, whose
+          Claude AI models grade them
+        </li>
+        <li>
+          With <A href="https://huggingface.co/privacy">Hugging Face</A> and{' '}
+          <A href="https://swmansion.com/privacy/policy/">Software Mansion</A>,
+          as described for the AI model download above
+        </li>
         <li>As required by law or in response to valid legal process</li>
-        <li>To protect our rights, property or safety</li>
+        <li>To protect our rights, property, or safety</li>
+        <li>
+          In connection with a merger, acquisition, or sale of assets (if
+          applicable)
+        </li>
       </UL>
 
       <H2>Security</H2>
       <P>
-        Your diary stays on your device, protected by your device’s own security
-        such as its passcode. The model is downloaded over an encrypted (HTTPS)
-        connection.
+        Goten is designed with privacy in mind. Your diary stays on your device
+        unless you submit it for grading, and everything the app sends goes over
+        encrypted (HTTPS) connections. That said, no data transmission or
+        storage method can be guaranteed to be completely secure.
       </P>
 
       <H2>Children’s Privacy</H2>
       <P>
-        Goten is not directed at children under 13, and we don’t knowingly
-        collect information from them. The app collects no personal information
-        from anyone.
+        Goten does not knowingly collect information from children under 13
+        years of age.
       </P>
+
+      <H2>User Consent</H2>
+      <P>By using Goten, you consent to this privacy policy.</P>
 
       <H2>Changes to This Policy</H2>
       <P>
-        We may update this policy from time to time, for example when the app
-        gains a feature that sends data off your device. Changes will be posted
-        on this page with a new “Last updated” date.
+        We may update this privacy policy from time to time. Changes will be
+        posted on this page with an updated revision date.
       </P>
 
       <H2>Contact Us</H2>
       <p>
-        If you have questions about this policy, email us at{' '}
+        If you have questions about this privacy policy, please contact us at{' '}
         <A href={supportMailto}>{siteConfig.supportEmail}</A>.
       </p>
     </ContentPage>

@@ -3,3 +3,6 @@
 /out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Written by next dev / next build for coding agents
+/AGENTS.md

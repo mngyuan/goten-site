@@ -10,12 +10,14 @@ npm run dev               # http://localhost:3000, live reload
 npm run build && npm start   # the built site in out/, with its _headers applied
 ```
 
-- **Store links, support email, publisher name:** `site.config.ts`. A badge
-  shows once its store link is filled in.
-- **Privacy policy:** `app/privacy-policy/page.tsx`. It describes what the app
-  does today (no accounts, diary on the device, model downloaded from Hugging
-  Face). Update it, and its date, before shipping anything that sends data off
-  the phone, such as weekly grading or purchases.
+- **Store links, support email:** `site.config.ts`. A badge shows only while
+  its store link is filled in.
+- **Privacy policy:** `app/privacy-policy/page.tsx`, in the wording of the
+  owner's other app policies (Shokken, London Cycling Companion). It covers
+  grading as planned in issue #19 (an email account, and entries sent only
+  when the learner submits a week) and the on-device model's download. Update
+  it, and its date, when purchases ship, when the on-device model is removed,
+  or when grading changes from that plan.
 - **Headers:** `public/_headers` holds the fixed security headers. The build
   then appends a Content-Security-Policy per page with hashes of that page's
   inline scripts (`scripts/csp-headers.mjs`), so nothing inline runs unless
