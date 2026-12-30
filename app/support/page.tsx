@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Does my diary leave my phone?',
-    a: 'Only when you submit it for grading. Your diary is stored on your phone. When you tap Submit for grading, that week’s entries are sent to us, and we read them only to grade them. Entries you don’t submit stay on your phone. If your iPhone backs up to iCloud, the backup includes the app’s data too.',
+    a: 'Only when you submit it for grading. Your diary is stored on your phone. When you tap Submit for grading, the entries you submit are sent to us, and we read them only to grade them. Entries you don’t submit stay on your phone. If your iPhone backs up to iCloud, the backup includes the app’s data too.',
   },
   {
     q: 'How does grading work?',
-    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. Grading is part of Goten Pro and needs an account, which only asks for your email address.',
+    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. Grading is part of Goten Pro and needs an account with your email address.',
   },
 ];
 

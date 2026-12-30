@@ -79,7 +79,8 @@ export default function PrivacyPolicyPage() {
         runs the model, receives an anonymous record of the download: the
         model’s name, your country or region from your device’s language
         settings, whether the device is iOS or Android, and the library’s
-        version. Neither receives anything you write.
+        version. Like any request, it also carries your IP address. Neither
+        receives anything you write.
       </P>
 
       <H2>Data Storage</H2>
@@ -91,8 +92,10 @@ export default function PrivacyPolicyPage() {
       </P>
       <P>
         Your account and the entries you submit are stored with Supabase, our
-        database provider. You can ask us to delete your account and everything
-        you have submitted at any time by emailing us at the address below.
+        database provider. We keep them only as long as we need them to grade
+        your entries and show you the corrections, and delete them if you delete
+        your account. You can ask us to delete your account and everything you
+        have submitted at any time by emailing us at the address below.
       </P>
 
       <H2>Purchases</H2>
@@ -105,7 +108,8 @@ export default function PrivacyPolicyPage() {
       <H2>Ads and Analytics</H2>
       <P>
         Goten contains no advertisements and does not use analytics services to
-        track user behavior.
+        track user behavior, apart from the anonymous model download record
+        described above.
       </P>
 
       <H2>Information Sharing</H2>
