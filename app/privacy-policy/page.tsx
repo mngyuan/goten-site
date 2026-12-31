@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ),
 };
 
-const LAST_UPDATED = 'December 29, 2026';
+const LAST_UPDATED = 'December 31, 2026';
 
 function H2({children}: {children: React.ReactNode}) {
   return <h2 className="mt-10 mb-3 text-2xl font-semibold">{children}</h2>;
@@ -66,10 +66,21 @@ export default function PrivacyPolicyPage() {
           The diary entries you submit for grading, and the corrections we send
           back to you
         </li>
+        <li>
+          A push notification token for your device, if you allow notifications,
+          to tell you when your corrections are back
+        </li>
       </UL>
       <P>
         Nothing is sent until you tap Submit for grading. Entries you don’t
-        submit stay on your device. We use submitted entries only to grade them.
+        submit stay on your device. We use submitted entries to grade them.
+      </P>
+      <P>
+        <strong>Improving grading.</strong> If you turn on “Keep my weeks to
+        improve grading” in the app, we also keep the entries you submit after
+        they are graded, and read them to check and improve our grading. It is
+        off unless you turn it on. You can turn it off at any time in Settings,
+        and we then delete the entries we kept.
       </P>
       <P>
         <strong>AI model download.</strong> The app currently downloads an AI
@@ -86,11 +97,14 @@ export default function PrivacyPolicyPage() {
         the backup includes Goten’s data and is kept by Apple.
       </P>
       <P>
-        Your account and the entries you submit are stored with Supabase, our
-        database provider. We keep them only as long as we need them to grade
-        your entries and show you the corrections, and delete them if you delete
-        your account. You can ask us to delete your account and everything you
-        have submitted at any time by emailing us at the address below.
+        Your account, the entries you submit and their corrections are stored
+        with Supabase, our database provider. We delete submitted entries once
+        they are graded, unless you have chosen to keep them to improve grading.
+        We keep your corrections, which include the sentences they correct, so
+        you can see them again, for example on a new phone, until you delete
+        your account. You can delete your account and everything you have
+        submitted in the app, under Settings, or by emailing us at the address
+        below.
       </P>
 
       <H2>Purchases</H2>
