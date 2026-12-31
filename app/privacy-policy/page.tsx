@@ -81,12 +81,13 @@ export default function PrivacyPolicyPage() {
         check the corrections before they are sent to you.
       </P>
       <P>
-        <strong>Improving grading.</strong> If you turn on “Keep my weeks to
-        improve grading” in the app, we also keep the entries you submit after
-        they are graded, and read them to check and improve our grading. It is
-        off unless you turn it on. You can turn it off at any time in Settings,
-        and we then delete the entries we kept. Turning it off doesn’t delete
-        your corrections, which quote your entries (see Data Storage).
+        <strong>Improving grading.</strong> If you turn on “Use my weeks to
+        improve grading” in the app, we may read the weeks you submit and their
+        corrections to check and improve our grading, and we keep the submitted
+        entries for that after they are graded. It is off unless you turn it on.
+        You can turn it off at any time in Settings: we then stop using your
+        weeks and delete the entries we kept. Turning it off doesn’t delete your
+        corrections, which quote your entries (see Data Storage).
       </P>
       <P>
         <strong>AI model download.</strong> The app currently downloads an AI
