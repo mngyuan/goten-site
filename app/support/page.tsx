@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Does my diary leave my phone?',
-    a: 'Only when you submit it for grading. Your diary is stored on your phone. When you tap Submit for grading, the entries you submit are sent to us, and we read them only to grade them. Entries you don’t submit stay on your phone. If your iPhone backs up to iCloud, the backup includes the app’s data too.',
+    a: 'Only when you submit it for grading. Your diary is stored on your phone. When you tap Submit for grading, the entries you submit are sent to us to be graded. After grading we delete the entries themselves unless you turn on “Use my weeks to improve grading”, but the corrections we send back quote them, and we keep those until you delete your account. Entries you don’t submit stay on your phone. If your iPhone backs up to iCloud, the backup includes the app’s data too.',
   },
   {
     q: 'How does grading work?',

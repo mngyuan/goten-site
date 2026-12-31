@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ),
 };
 
-const LAST_UPDATED = 'December 29, 2026';
+const LAST_UPDATED = 'December 31, 2026';
 
 function H2({children}: {children: React.ReactNode}) {
   return <h2 className="mt-10 mb-3 text-2xl font-semibold">{children}</h2>;
@@ -50,7 +50,10 @@ export default function PrivacyPolicyPage() {
       </P>
       <UL>
         <li>Track location data</li>
-        <li>Access device identifiers</li>
+        <li>
+          Access device identifiers, apart from the push notification token
+          described below
+        </li>
         <li>Enable communication between users</li>
         <li>
           Send your diary entries anywhere unless you submit them for grading
@@ -66,10 +69,25 @@ export default function PrivacyPolicyPage() {
           The diary entries you submit for grading, and the corrections we send
           back to you
         </li>
+        <li>
+          A push notification token for your device, if you allow notifications,
+          to tell you when your corrections are back
+        </li>
       </UL>
       <P>
         Nothing is sent until you tap Submit for grading. Entries you don’t
-        submit stay on your device. We use submitted entries only to grade them.
+        submit stay on your device. We use submitted entries to grade them: an
+        AI model grades them, and the person who runs Goten may read them to
+        check the corrections before they are sent to you.
+      </P>
+      <P>
+        <strong>Improving grading.</strong> If you turn on “Use my weeks to
+        improve grading” in the app, we may read the weeks you submit and their
+        corrections to check and improve our grading, and we keep the submitted
+        entries for that after they are graded. It is off unless you turn it on.
+        You can turn it off at any time in Settings: we then stop using your
+        weeks and delete the entries we kept. Turning it off doesn’t delete your
+        corrections, which quote your entries (see Data Storage).
       </P>
       <P>
         <strong>AI model download.</strong> The app currently downloads an AI
@@ -86,11 +104,26 @@ export default function PrivacyPolicyPage() {
         the backup includes Goten’s data and is kept by Apple.
       </P>
       <P>
-        Your account and the entries you submit are stored with Supabase, our
-        database provider. We keep them only as long as we need them to grade
-        your entries and show you the corrections, and delete them if you delete
-        your account. You can ask us to delete your account and everything you
-        have submitted at any time by emailing us at the address below.
+        Your account, the entries you submit and their corrections are stored
+        with Supabase, our database provider. Once a week’s corrections are
+        sent, we delete its entries from our database, unless you have chosen to
+        keep them to improve grading. Copies on the computer that graded them
+        are deleted the same way, or by the next weekly grading if you turn
+        keeping off, delete a waiting week or delete your account later. The
+        grading tool’s own session logs, which also contain them, are deleted
+        after 30 days. The corrections themselves quote every entry you
+        submitted, in full and corrected, so they hold the text of your entries.
+        We keep them until you delete your account, so you can see them again,
+        for example on a new phone. Anthropic, which runs the AI models, keeps
+        what we send it as its{' '}
+        <A href="https://www.anthropic.com/legal">terms and policies</A>{' '}
+        describe.
+      </P>
+      <P>
+        In the app, you can delete a week while it waits to be graded, from that
+        week’s Waiting for corrections card, and delete your account with
+        everything you have submitted and its corrections under Settings →
+        Account. You can also email us at the address below.
       </P>
 
       <H2>Purchases</H2>
@@ -118,6 +151,11 @@ export default function PrivacyPolicyPage() {
           account and submitted entries, and{' '}
           <A href="https://www.anthropic.com/legal/privacy">Anthropic</A>, whose
           Claude AI models grade them
+        </li>
+        <li>
+          With Expo and Apple, which deliver push notifications: they receive
+          your device’s push token and the notification that your corrections
+          are back, not your entries
         </li>
         <li>
           With <A href="https://huggingface.co/privacy">Hugging Face</A>, as
