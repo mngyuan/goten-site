@@ -105,23 +105,24 @@ export default function PrivacyPolicyPage() {
       <P>
         Your account, the entries you submit and their corrections are stored
         with Supabase, our database provider. Once a week’s corrections are
-        sent, we delete its entries from our database and from the computer that
-        graded them, unless you have chosen to keep them to improve grading. The
-        corrections themselves quote every entry you submitted, in full and
-        corrected, so they hold the text of your entries. We keep them until you
-        delete your account, so you can see them again, for example on a new
-        phone. Anthropic, which runs the AI models, keeps what we send it under
-        its{' '}
-        <A href="https://www.anthropic.com/legal/commercial-terms">
-          commercial terms
-        </A>
-        .
+        sent, we delete its entries from our database, unless you have chosen to
+        keep them to improve grading. Copies on the computer that graded them
+        are deleted the same way, or by the next weekly grading if you turn
+        keeping off, delete a waiting week or delete your account later. The
+        grading tool’s own session logs, which also contain them, are deleted
+        after 30 days. The corrections themselves quote every entry you
+        submitted, in full and corrected, so they hold the text of your entries.
+        We keep them until you delete your account, so you can see them again,
+        for example on a new phone. Anthropic, which runs the AI models, keeps
+        what we send it as its{' '}
+        <A href="https://www.anthropic.com/legal">terms and policies</A>{' '}
+        describe.
       </P>
       <P>
-        In the app, under Settings → Account, you can delete a week while it
-        waits to be graded, and delete your account with everything you have
-        submitted and its corrections. You can also email us at the address
-        below.
+        In the app, you can delete a week while it waits to be graded, from that
+        week’s Waiting for corrections card, and delete your account with
+        everything you have submitted and its corrections under Settings →
+        Account. You can also email us at the address below.
       </P>
 
       <H2>Purchases</H2>
