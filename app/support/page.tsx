@@ -20,7 +20,11 @@ const faqs = [
   },
   {
     q: 'How does grading work?',
-    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. Grading is part of Goten Pro, a subscription you can try free first, and needs an account with your email address.',
+    a: 'Once a week, the entries you submit are checked for grammar and vocabulary, and the corrections appear in the app next to that week. The first 2 weeks you submit are graded in full, free, whenever you send them. After that, one day a week is graded free, with the corrections and the kind of each mistake. Goten Pro, a subscription, grades every day and adds an explanation for each mistake, a more natural way to say it and a summary of your week. Grading needs an account with your email address.',
+  },
+  {
+    q: 'How do I cancel or restore Goten Pro?',
+    a: 'Cancel it in your iPhone’s Settings, under your name → Subscriptions. Weeks graded while you subscribed keep their full corrections. To get your subscription back on a new phone, sign in and tap Restore purchases under Settings → Account.',
   },
 ];
 

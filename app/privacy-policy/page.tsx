@@ -128,9 +128,18 @@ export default function PrivacyPolicyPage() {
 
       <H2>Purchases</H2>
       <P>
-        Grading will be part of Goten Pro, a subscription that starts with a
-        free trial. Goten has no in-app purchases yet. Before we add them, we
-        will update this policy to explain how purchases are processed.
+        Goten Pro is a subscription, bought through the App Store. Apple
+        processes the payment, and we never see your payment details. We use
+        RevenueCat to manage subscriptions. The app contacts RevenueCat each
+        time it opens, to check whether you subscribe, with a random ID it makes
+        on your device and the information any request sends, such as your IP
+        address and app and device details. Once you sign in for grading, it
+        uses the random ID of your Goten account instead (not your email
+        address), so that your subscription follows your account and we know how
+        much of each week to grade. RevenueCat also receives your purchases and
+        subscription status from Apple. For more information about RevenueCat’s
+        data practices, please visit{' '}
+        <A href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</A>.
       </P>
 
       <H2>Ads and Analytics</H2>
@@ -151,6 +160,10 @@ export default function PrivacyPolicyPage() {
           account and submitted entries, and{' '}
           <A href="https://www.anthropic.com/legal/privacy">Anthropic</A>, whose
           Claude AI models grade them
+        </li>
+        <li>
+          With <A href="https://www.revenuecat.com/privacy">RevenueCat</A>,
+          which manages Goten Pro subscriptions, as described under Purchases
         </li>
         <li>
           With Expo and Apple, which deliver push notifications: they receive

@@ -18,8 +18,9 @@ npm run lint && npm run typecheck
   owner's other app policies (Shokken, London Cycling Companion). It covers
   grading as planned in mngyuan/goten#19 (an email account, and entries sent
   only when the learner submits them) and the on-device model's download from
-  Hugging Face. Update it, and its date, when purchases ship, when the
-  on-device model is removed, or when grading changes from that plan.
+  Hugging Face, and Goten Pro through RevenueCat (mngyuan/goten#42). Update
+  it, and its date, when the on-device model is removed, or when grading or
+  purchases change from that.
 - **Headers:** `vercel.json` sets the fixed security headers. The build then
   puts a Content-Security-Policy in a `<meta>` tag on each page, with hashes
   of that page's inline scripts (`scripts/csp-meta.mjs`), so nothing inline
