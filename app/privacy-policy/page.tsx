@@ -89,12 +89,6 @@ export default function PrivacyPolicyPage() {
         weeks and delete the entries we kept. Turning it off doesn’t delete your
         corrections, which quote your entries (see Data Storage).
       </P>
-      <P>
-        <strong>AI model download.</strong> The app currently downloads an AI
-        model the first time you open it, from Hugging Face. Hugging Face
-        receives the information any download sends, such as your IP address and
-        the files requested. It receives nothing you write.
-      </P>
 
       <H2>Data Storage</H2>
       <P>
@@ -156,10 +150,6 @@ export default function PrivacyPolicyPage() {
           With Expo and Apple, which deliver push notifications: they receive
           your device’s push token and the notification that your corrections
           are back, not your entries
-        </li>
-        <li>
-          With <A href="https://huggingface.co/privacy">Hugging Face</A>, as
-          described for the AI model download above
         </li>
         <li>As required by law or in response to valid legal process</li>
         <li>To protect our rights, property, or safety</li>
