@@ -28,8 +28,9 @@ export default function Home() {
           </p>
         </div>
         <p className="rise [--step:3] text-sm text-muted">
-          <span aria-hidden="true">*</span>Grading is free to try, then part of
-          Goten Pro.
+          <span aria-hidden="true">*</span>The first 2 weeks you submit are
+          graded in full. After that, one day a week is graded free, or every
+          day with Goten Pro.
         </p>
         <StoreBadges className="rise [--step:4]" />
       </main>

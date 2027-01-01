@@ -130,11 +130,15 @@ export default function PrivacyPolicyPage() {
       <P>
         Goten Pro is a subscription, bought through the App Store. Apple
         processes the payment, and we never see your payment details. We use
-        RevenueCat to manage subscriptions: it receives your purchases and
-        subscription status from Apple, and the random ID of your Goten account
-        (not your email address), so that your subscription follows your account
-        and we know how much of each week to grade. For more information about
-        RevenueCat’s data practices, please visit{' '}
+        RevenueCat to manage subscriptions. The app contacts RevenueCat each
+        time it opens, to check whether you subscribe, with a random ID it makes
+        on your device and the information any request sends, such as your IP
+        address and app and device details. Once you sign in for grading, it
+        uses the random ID of your Goten account instead (not your email
+        address), so that your subscription follows your account and we know how
+        much of each week to grade. RevenueCat also receives your purchases and
+        subscription status from Apple. For more information about RevenueCat’s
+        data practices, please visit{' '}
         <A href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</A>.
       </P>
 
