@@ -17,9 +17,8 @@ npm run lint && npm run typecheck
 - **Privacy policy:** `app/privacy-policy/page.tsx`, in the wording of the
   owner's other app policies (Shokken, London Cycling Companion). It covers
   grading as planned in mngyuan/goten#19 (an email account, and entries sent
-  only when the learner submits them) and the on-device model's download from
-  Hugging Face. Update it, and its date, when purchases ship, when the
-  on-device model is removed, or when grading changes from that plan.
+  only when the learner submits them). Update it, and its date, when
+  purchases ship or when grading changes from that plan.
 - **Headers:** `vercel.json` sets the fixed security headers. The build then
   puts a Content-Security-Policy in a `<meta>` tag on each page, with hashes
   of that page's inline scripts (`scripts/csp-meta.mjs`), so nothing inline
